@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+
+    <style>
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        
+        .container {
+            background-color: #ffffff;
+            padding: 20px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 16px;
+        }
+
+        
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+
+        
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        li {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            background-color: #f9f9f9;
+            padding: 8px;
+            border-radius: 5px;
+        }
+
+        
+        .delete-btn {
+            background-color: #f44336;
+            border: none;
+            color: white;
+            padding: 4px 8px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .delete-btn:hover {
+            background-color: #e53935;
+        }
+
+        /* Total amount */
+        .total {
+            text-align: center;
+            font-size: 18px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Expense Tracker</h2>
+
+        
+        <input type="text" id="expenseName" placeholder="Expense Name">
+        <input type="number" id="expenseAmount" placeholder="Amount">
+
+        
+        <button onclick="addExpense()">Add Expense</button>
+
+        
+        <ul id="expenseList"></ul>
+
+        <!-- Total -->
+        <div class="total">
+            Total: ₹ <span id="totalAmount">0</span>
+        </div>
+    </div>
+
+    <script>
+        let total = 0;
+
+        
+        function addExpense() {
+            let name = document.getElementById("expenseName").value;
+            let amount = document.getElementById("expenseAmount").value;
+
+            
+            if (name === "" || amount === "") {
+                alert("Please enter expense name and amount");
+                return;
+            }
+
+            amount = Number(amount);
+
+            
+            let li = document.createElement("li");
+            li.innerHTML = `
+                ${name} - ₹${amount}
+                <button class="delete-btn" onclick="deleteExpense(this, ${amount})">X</button>
+            `;
+
+            document.getElementById("expenseList").appendChild(li);
+
+            
+            total += amount;
+            document.getElementById("totalAmount").innerText = total;
+
+            
+            document.getElementById("expenseName").value = "";
+            document.getElementById("expenseAmount").value = "";
+        }
+
+        // Function to delete an expense
+        function deleteExpense(button, amount) {
+            button.parentElement.remove();
+            total -= amount;
+            document.getElementById("totalAmount").innerText = total;
+        }
+    </script>
+
+</body>
+</html>
